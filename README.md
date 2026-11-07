@@ -44,3 +44,6 @@ CloudWatch dashboard `tomcat-demo-servers` (CPU, network, disk, status checks pe
 ## Tomcat logs in CloudWatch (branch `cloudwatch-agent-installation`)
 
 The CloudWatch agent is installed on each server through SSM (no server rebuild) and ships `/opt/tomcat/logs/*` (catalina.out, catalina, localhost, access, manager, host-manager) to `tomcat1loggroup`, `tomcat2loggroup`, `tomcat3loggroup`. Logs are kept 7 days. View: Console > CloudWatch > Logs > Log groups.
+
+To access the launched server use this command
+  aws ec2-instance-connect ssh --instance-id <instance-id> --os-user <username> --profile <profilename> --region <region>
